@@ -6,8 +6,16 @@ export default function ArchieMcKenzie() {
     <>
       <Title />
       <main>
-      <p>tbd</p>
-      <Link href='/'>go back</Link>
+      <ul>
+        <li>Grew up in <Link href='https://en.wikipedia.org/wiki/Bath,_Somerset' target="_blank">Bath</Link>, England</li>
+        <li>Also spent time in New Zealand and Kenya</li>
+        <li>Learned a few different languages, including Latin and Greek</li>
+        <li>Studied Computer Science at Princeton</li>
+        <li><Link href='https://en.wikipedia.org/wiki/Brian_Kernighan' target='_blank'>Brian Kernighan</Link>'s TA from 2021-24</li>
+        <li>Worked for <Link href='https://humanprogress.org' target="_blank">Human Progress</Link> and <Link href="https://pessimistsarchive.org/" target="_blank">Pessimists Archive</Link></li>
+        <li>Currently building something new</li>
+      </ul>
+      <Link href='/'>←</Link>
       </main>
     </>
   )

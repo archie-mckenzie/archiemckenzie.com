@@ -1,11 +1,11 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useSetLocale } from "gt-next";
+import type { KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useGT, useSetLocale } from "gt-next";
 
 const MENU_GAP = 6;
-const MENU_MAX_HEIGHT = 340;
+const MENU_MAX_HEIGHT = 200;
 const VIEWPORT_PADDING = 8;
 
 const localeOptions = [
@@ -27,51 +27,43 @@ const localeOptions = [
 
 export default function LocaleSelector({ locale }: { locale: string }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [menuStyle, setMenuStyle] = useState<CSSProperties>();
   const rootRef = useRef<HTMLSpanElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLSpanElement>(null);
+  const id = useId();
+  const gt = useGT();
   const setLocale = useSetLocale();
+  const currentLocale = localeOptions.find((option) => option.code === locale) ?? localeOptions[1];
 
   useEffect(() => {
+    if (!isOpen) return;
     const closeOnOutsideClick = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setIsOpen(false);
     };
 
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
-    };
-
     document.addEventListener("pointerdown", closeOnOutsideClick);
-    document.addEventListener("keydown", closeOnEscape);
-
-    return () => {
-      document.removeEventListener("pointerdown", closeOnOutsideClick);
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, []);
+    return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
+  }, [isOpen]);
 
   useLayoutEffect(() => {
-    if (!isOpen) return;
+    const trigger = triggerRef.current;
+    const menu = menuRef.current;
+    if (!isOpen || !trigger || !menu) return;
 
     const updateMenuPosition = () => {
-      const trigger = rootRef.current?.querySelector("button");
-      if (!trigger) return;
-
       const triggerRect = trigger.getBoundingClientRect();
       const spaceBelow = window.innerHeight - triggerRect.bottom - MENU_GAP - VIEWPORT_PADDING;
       const spaceAbove = triggerRect.top - MENU_GAP - VIEWPORT_PADDING;
-      const openAbove = spaceBelow < MENU_MAX_HEIGHT && spaceAbove > spaceBelow;
-      const availableHeight = Math.max(0, openAbove ? spaceAbove : spaceBelow);
-
-      setMenuStyle({
-        left: triggerRect.left,
-        width: triggerRect.width,
-        maxHeight: Math.min(MENU_MAX_HEIGHT, availableHeight),
-        top: openAbove ? "auto" : triggerRect.bottom + MENU_GAP,
-        bottom: openAbove ? window.innerHeight - triggerRect.top + MENU_GAP : "auto",
-      });
+      const openAbove = spaceAbove >= MENU_MAX_HEIGHT || spaceAbove >= spaceBelow;
+      const maxLeft = document.documentElement.clientWidth - menu.offsetWidth - VIEWPORT_PADDING;
+      menu.style.left = `${Math.max(VIEWPORT_PADDING, Math.min(triggerRect.left, maxLeft))}px`;
+      menu.style.maxHeight = `${Math.max(0, Math.min(MENU_MAX_HEIGHT, openAbove ? spaceAbove : spaceBelow))}px`;
+      menu.style.top = openAbove ? "auto" : `${triggerRect.bottom + MENU_GAP}px`;
+      menu.style.bottom = openAbove ? `${window.innerHeight - triggerRect.top + MENU_GAP}px` : "auto";
     };
 
     updateMenuPosition();
+    menu.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
     window.addEventListener("resize", updateMenuPosition);
     window.addEventListener("scroll", updateMenuPosition, true);
 
@@ -81,33 +73,80 @@ export default function LocaleSelector({ locale }: { locale: string }) {
     };
   }, [isOpen]);
 
-  const currentLocale = localeOptions.find((option) => option.code === locale) ?? localeOptions[1];
+  function closeMenu() {
+    setIsOpen(false);
+    triggerRef.current?.focus({ preventScroll: true });
+  }
+
+  function navigateOptions(event: KeyboardEvent<HTMLSpanElement>) {
+    if (event.key === "Tab" || event.key === "Escape") {
+      if (event.key === "Escape") event.preventDefault();
+      closeMenu();
+      return;
+    }
+
+    const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+    const index = options.indexOf(event.target as HTMLButtonElement);
+    let nextIndex: number;
+    switch (event.key) {
+      case "ArrowDown":
+        nextIndex = (index + 1) % options.length;
+        break;
+      case "ArrowUp":
+        nextIndex = (index - 1 + options.length) % options.length;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = options.length - 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    options[nextIndex].focus();
+  }
 
   return (
     <span className="language-selector" ref={rootRef}>
       <button
+        ref={triggerRef}
+        id={id}
         className="language-selector__trigger"
         type="button"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        aria-label="Select language"
+        aria-controls={isOpen ? `${id}-options` : undefined}
+        aria-label={`${gt`Select language`}, ${currentLocale.name}`}
         onClick={() => setIsOpen((open) => !open)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            setIsOpen(true);
+          }
+        }}
       >
-        <span>{currentLocale.name}</span>
-        <svg viewBox="0 0 12 8" fill="none" aria-hidden="true">
-          <path d="m1 1.5 5 5 5-5" stroke="currentColor" strokeWidth="1.5" />
+        <svg className="language-selector__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
+        </svg>
+        <span lang={currentLocale.code}>{currentLocale.name}</span>
+        <svg className="language-selector__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
 
       {isOpen && (
         <span
+          ref={menuRef}
+          id={`${id}-options`}
           className="language-selector__menu"
           role="listbox"
-          aria-label="Languages"
-          style={menuStyle}
+          aria-labelledby={id}
+          onKeyDown={navigateOptions}
         >
           {localeOptions.map((option) => {
-            const isSelected = option.code === locale;
+            const isSelected = option.code === currentLocale.code;
 
             return (
               <button
@@ -116,12 +155,15 @@ export default function LocaleSelector({ locale }: { locale: string }) {
                 type="button"
                 role="option"
                 aria-selected={isSelected}
+                tabIndex={-1}
+                lang={option.code}
                 onClick={() => {
-                  setLocale(option.code);
-                  setIsOpen(false);
+                  closeMenu();
+                  if (!isSelected) setLocale(option.code);
                 }}
               >
                 {option.name}
+                {isSelected && <span aria-hidden="true">✓</span>}
               </button>
             );
           })}

@@ -58,6 +58,64 @@
           }
         }
       }
+    },
+    "brc_wjueq26r0fyfs26a1240y6qw": {
+      "879f3a5f954ee8b75bf1e91f4ea9916b41c933e5beba7eb6362647a637c9c66d": {
+        "9d5a37a69199fa1eb2e665b4efeafff2670be093764dbc7fc4a6ff132708a85a": {
+          "es": {
+            "updatedAt": "2026-12-10T23:37:58.809Z",
+            "postProcessHash": "48d08e7d7827e49acc8ad1a5caeb45bc35009b023e9b849c1402dc82ed8791dc"
+          },
+          "fr": {
+            "updatedAt": "2026-12-10T23:37:58.810Z",
+            "postProcessHash": "81fc9443970a1670aabb064edd5685932971ef3d2ed72fccd5f3e99617c2cf9b"
+          },
+          "de": {
+            "updatedAt": "2026-12-10T23:37:58.810Z",
+            "postProcessHash": "6d49077a2b65fdc119879499d231159a2b736da3e1b5471dd3cae23d3086cb6e"
+          },
+          "it": {
+            "updatedAt": "2026-12-10T23:37:58.810Z",
+            "postProcessHash": "f015d25542b7671cb54dd0aa9a16c83143da0ab66837413fd00f5ac58fc601f4"
+          },
+          "nl": {
+            "updatedAt": "2026-12-10T23:37:58.810Z",
+            "postProcessHash": "ae8820248597dd38bbfa39c7f6e2cb7994f5f615322277edb78cf21134dab9a4"
+          },
+          "ru": {
+            "updatedAt": "2026-12-10T23:37:58.811Z",
+            "postProcessHash": "92465ea8b3aa859c6868827837600f180935bae08254667b6707cff66ee2ec46"
+          },
+          "zh": {
+            "updatedAt": "2026-12-10T23:37:58.811Z",
+            "postProcessHash": "626a7c25a166932a2f605ad39048773ba8127dc28d66cf33fb3e0f93d22fc8d8"
+          },
+          "ko": {
+            "updatedAt": "2026-12-10T23:37:58.812Z",
+            "postProcessHash": "5ed7bfd3a6a0332f6043d1a26c43bbfa159ee894d7b566ebdc2198f62a0e85e7"
+          },
+          "no": {
+            "updatedAt": "2026-12-10T23:37:58.812Z",
+            "postProcessHash": "a0461be79ef0826670b358cd8672517fefb3d8e2a1bed59ac39ff905fb3be696"
+          },
+          "sw": {
+            "updatedAt": "2026-12-10T23:37:58.812Z",
+            "postProcessHash": "81be02f13dd7df95950f9fd465f92a86da104c7037cb948a22fc84e8e53193ef"
+          },
+          "pt": {
+            "updatedAt": "2026-12-10T23:37:58.813Z",
+            "postProcessHash": "ce9e3d387308f85e91d385b580e415437f1413125b1a6eeb33aae77c17442617"
+          },
+          "el": {
+            "updatedAt": "2026-12-10T23:37:58.813Z",
+            "postProcessHash": "1dc4e26436818fe1f8012a955921e4aa28fd905b070d2ee2975ce1099a45999a"
+          },
+          "ja": {
+            "updatedAt": "2026-12-10T23:37:58.813Z",
+            "postProcessHash": "3a4feb69b6b03bc30fef0beef4ecd7af3f75d475bc4a9c8e0007639758b430ae"
+          }
+        }
+      }
     }
   }
 }

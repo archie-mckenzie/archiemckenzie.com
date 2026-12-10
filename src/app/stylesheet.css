@@ -122,6 +122,11 @@ main ul {
   list-style: disc;
 }
 
+main li > ul {
+  margin-top: 5px;
+  list-style-type: circle;
+}
+
 main li {
   padding: 5px 0;
   color: var(--text-primary);
@@ -262,49 +267,52 @@ main li a:hover,
 }
 
 .theme-toggle {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  place-items: center;
+  display: flex;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: var(--text-secondary);
+  border: 0;
+  border-radius: 6px;
+  color: #070707;
   background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1;
   cursor: pointer;
-  transition:
-    color 150ms ease,
-    background-color 150ms ease,
-    border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-.theme-toggle:hover {
-  border-color: var(--border);
-  color: var(--text-primary);
-  background: var(--control);
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background: rgba(7, 7, 7, 0.035);
 }
 
-.theme-toggle svg {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.6;
+.dark .theme-toggle {
+  color: #f2f2f0;
 }
 
-.theme-toggle__sun {
+.dark .theme-toggle:hover,
+.dark .theme-toggle:focus-visible {
+  background: rgba(242, 242, 240, 0.05);
+}
+
+.theme-toggle__dark,
+.dark .theme-toggle__light {
   display: none;
 }
 
-.dark .theme-toggle__sun {
-  display: block;
+.dark .theme-toggle__dark {
+  display: inline;
 }
 
-.dark .theme-toggle__moon {
-  display: none;
+@media (width < 768px) {
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .language-selector__trigger:focus-visible,

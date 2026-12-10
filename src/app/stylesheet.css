@@ -295,9 +295,10 @@ main li a:hover,
 
 .theme-toggle {
   width: 32px;
+  height: 36px;
   flex-shrink: 0;
   padding: 0;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .theme-toggle__dark,

@@ -5,10 +5,9 @@ import Title from '../../components/Title'
 import LocaleSelector from '../../components/LocaleSelector'
 import ThemeToggle from '../../components/ThemeToggle'
 
-import { Branch, T, Var, useLocale, useGT } from 'gt-next';
+import { Derive, T, Var, useLocale, useGT } from 'gt-next';
 import { useState } from 'react';
 import getSFEmoji from '@/js/sf';
-import { Derive } from 'gt-next';
 
 export default function ArchieMcKenzie() {
 
@@ -23,19 +22,21 @@ export default function ArchieMcKenzie() {
       <Title/>
       <main>
         <T>
-          <p><b><Var>{gt("Hello, world!")}</Var></b></p>
+          <p><b><Var>{gt`Hello, world!`}</Var></b></p>
           <div style={{"marginBottom": "25px"}}>
             <ul>
               <li>Grew up in <Link href='https://en.wikipedia.org/wiki/Bath,_Somerset' target="_blank">Bath</Link>, England, as well as Kenya and New Zealand.</li>
               <li>Lives in San Francisco, California. <Var><span suppressHydrationWarning>{getSFEmoji()}</span></Var></li>
-              <li>Studied <span onClick={() => {setShowFullDegree(prev => !prev)}} className="link-like">Computer Science</span> at Princeton.</li>
-              <Derive>
-                {
-                  showFullDegree ? (
-                    <li><Link href='https://www.cs.princeton.edu/ugrad/undergraduate-program' target="_blank">Computer Science</Link>, with <Link href="https://classics.princeton.edu/programs/undergraduate/minors-certificates" target="_blank">Classical Greek</Link> and <Link href="https://hpd.princeton.edu/" target="_blank">History and the Practice of Diplomacy</Link>.</li>
-                  ) : ''
-                }
-              </Derive>
+              <li>
+                Studied <span onClick={() => {setShowFullDegree(prev => !prev)}} className="link-like">Computer Science</span> at Princeton.
+                <Derive>
+                  {showFullDegree ? (
+                    <ul>
+                      <li>Majored in <Link href='https://www.cs.princeton.edu/ugrad/undergraduate-program' target="_blank">Computer Science</Link>, minored in <Link href="https://classics.princeton.edu/programs/undergraduate/minors-certificates" target="_blank">Classical Greek</Link> and <Link href="https://hpd.princeton.edu/" target="_blank">History and the Practice of Diplomacy</Link>.</li>
+                    </ul>
+                  ) : ''}
+                </Derive>
+              </li>
               <li>Worked for <Link href='https://wikipedia.org/wiki/Brian_Kernighan' target='_blank'>Brian Kernighan</Link> from 2021-24.</li>
               <li>Founder and CEO of <Link href='https://generaltranslation.com' target="_blank">General Translation</Link>, which helps the world&apos;s best companies launch their products in every language.</li>
             </ul>

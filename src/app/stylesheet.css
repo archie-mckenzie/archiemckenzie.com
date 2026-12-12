@@ -78,10 +78,14 @@ header {
   display: none;
 }
 
+.title,
+.post-row strong {
+  font-family: Iowan Old Style, "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+
 .title {
   margin: 0 0 8px;
   color: var(--text-primary);
-  font-family: Iowan Old Style, "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 28px;
   font-weight: 600;
   letter-spacing: -0.7px;
@@ -180,6 +184,35 @@ main li a:hover,
 .link-grid::before {
   content: none;
 }
+
+.post-row, .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 12px 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.post-row {
+  border-bottom: 1px solid var(--border);
+}
+
+.post-row strong {
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.post-row:hover strong { text-decoration: underline; }
+header > .subtle-link { display: inline-block; margin-bottom: 24px; }
+article { overflow-wrap: anywhere; }
+article img { max-width: 100%; }
+article pre, article table { display: block; overflow-x: auto; }
+article pre { padding: 16px; background: var(--menu-hover); }
+article th, article td { padding: 4px 10px; border: 1px solid var(--border); }
 
 .link-grid a {
   color: var(--text-secondary);

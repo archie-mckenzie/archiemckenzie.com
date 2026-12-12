@@ -1,0 +1,24 @@
+import Link from 'next/link';
+import PageControls from '@/components/PageControls';
+import { getPost, listPosts } from '@/posts';
+
+export const metadata = { title: 'Blog · Archie McKenzie' };
+
+export default async function Blog() {
+  const posts = await Promise.all((await listPosts()).map(post => getPost(post.slug)));
+  return <>
+    <header>
+      <Link className="subtle-link" href="/">← Archie McKenzie</Link>
+      <h1 className="title">Blog</h1>
+    </header>
+    <main>
+      <div>{posts.map(post => post && (
+        <Link className="post-row" key={post.slug} href={`/blog/${post.slug}`}>
+          <strong>{post.title}</strong>
+          <time dateTime={post.date}>{post.published}</time>
+        </Link>
+      ))}</div>
+      <div className="locale-control"><PageControls source="tree/main/posts" /></div>
+    </main>
+  </>;
+}

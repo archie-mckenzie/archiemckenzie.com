@@ -12,7 +12,7 @@ Pyle (1972) [writes](https://journalhosting.ucalgary.ca/index.php/ariel/article/
 
 Crider (1993) [argues](https://doi.org/10.1179/nam.1993.41.2.103) that “Yahoo” may come from *Yahu*, a variant of *Yahweh*. Swift likely recognized the phonetic resemblance; he was an Anglican priest who had studied the Bible in Hebrew. As a clergyman, he understood humanity — the Yahoos — as made in the image of God, no matter how fallen.
 
-The word Houyhnhnm, in their language, “signifies a horse, and, in its etymology, the perfection of nature.” The reader must take the word Yahoo to mean the imperfection of nature, since the Houyhnhnm language uses it “to express any thing that is evil.”
+The word Houyhnhnm, in their language, “signifies a horse, and, in its etymology, the perfection of nature.” The reader must take the word Yahoo to mean “imperfection”, since the Houyhnhnm language uses it “to express any thing that is evil.”
 
 The conventional reading of *Gulliver’s Travels* is that the Yahoos are savage and evil, the inferiors of the enlightened Houyhnhnms. But this is a moral inversion. The only crimes Gulliver sees Yahoos commit are ordinary human vices, like fighting over food, hoarding shiny stones, and consuming intoxicating roots to excess. Meanwhile, the Houyhnhnms prosecute genocide and use the name of God as their word for evil. They are far more villainous than the Yahoos.
 
@@ -20,7 +20,7 @@ What is Swift saying here?
 
 Another clue is the origin of the name “Houyhnhnm”. It is onomatopoeic and sounds like the whinny of a horse. But like Yahoo, it has other phonetic resemblances.
 
-Pollin (1973) [suggests](https://doi.org/10.1179/nam.1973.21.4.274) that both Yahoos and Houyhnhnms are distortions of the word human. This would match man’s self-conceit as “the perfection of nature”.
+Pollin (1973) [suggests](https://doi.org/10.1179/nam.1973.21.4.274) that both “Yahoo” and “Houyhnhnm” are distortions of the word human. This would match man’s own foolish “self-conceit” that he is “the perfection of nature”.
 
 Houyhnhnm also resembles “Hohenheim”, the surname of the Renaissance alchemist Bombast von Hohenheim, also called [Paracelsus](https://wikipedia.org/wiki/Paracelsus). Swift uses Paracelsus — Hohenheim — in his earlier satirical works to represent philosophical arrogance.
 

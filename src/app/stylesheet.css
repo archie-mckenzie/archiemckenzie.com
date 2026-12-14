@@ -172,7 +172,7 @@ main li a:hover,
 .link-grid {
   display: grid;
   width: fit-content;
-  grid-template-columns: min-content min-content;
+  grid-template-columns: repeat(3, auto);
   grid-template-rows: repeat(2, auto);
   gap: 4px 36px;
   align-items: baseline;
@@ -183,6 +183,14 @@ main li a:hover,
 
 .link-grid::before {
   content: none;
+}
+
+.link-grid a:nth-child(3) {
+  grid-column: 1;
+}
+
+.link-grid a:last-child {
+  white-space: normal;
 }
 
 .post-row, .post-meta {

@@ -45,6 +45,7 @@ export default function ArchieMcKenzie() {
             <Link href='https://github.com/archie-mckenzie' target="_blank">GitHub</Link>
             <Link href='https://x.com/archiemckenzie_' target="_blank">𝕏</Link>
             <Link href='https://linkedin.com/in/archie-mckenzie' target="_blank">LinkedIn</Link>
+            <Link href='/blog'>Blog</Link>
             <a href='mailto:contact@archiemckenzie.com'>Get in touch</a>
         </p>
         <p className="locale-control">

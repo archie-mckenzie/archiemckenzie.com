@@ -1,11 +1,22 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Markdown from 'react-markdown';
+import Markdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import BackArrow from '@/components/BackArrow';
 import PageControls from '@/components/PageControls';
 import { getPost } from '@/posts';
 
 type Props = PageProps<'/[locale]/blog/[slug]'>;
+
+const components: Components = {
+  a({ node, href, ...props }) {
+    const url = URL.parse(href ?? '', 'https://archiemckenzie.com');
+    if (url?.hostname && !['archiemckenzie.com', 'www.archiemckenzie.com'].includes(url.hostname)) {
+      return <a {...props} href={href} target="_blank" rel="noopener noreferrer" />;
+    }
+    return <a {...props} href={href} />;
+  },
+};
 
 export async function generateMetadata({ params }: Props) {
   const post = await getPost((await params).slug);
@@ -25,8 +36,11 @@ export default async function Article({ params }: Props) {
       </div>
     </header>
     <main>
-      <article lang="en"><Markdown remarkPlugins={[remarkGfm]}>{post.body}</Markdown></article>
-      <div className="locale-control"><PageControls source={`blob/main/posts/${post.file}`} /></div>
+      <article lang="en"><Markdown components={components} remarkPlugins={[remarkGfm]}>{post.body}</Markdown></article>
+      <div className="locale-control">
+        <BackArrow href="/blog" />
+        <PageControls source={`blob/main/posts/${post.file}`} />
+      </div>
     </main>
   </>;
 }

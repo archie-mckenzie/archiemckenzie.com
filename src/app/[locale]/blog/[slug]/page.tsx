@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import BackArrow from '@/components/BackArrow';
 import PageControls from '@/components/PageControls';
 import { getPost } from '@/posts';
+import { blogMetadata } from '@/blogMetadata';
 
 type Props = PageProps<'/[locale]/blog/[slug]'>;
 
@@ -21,7 +22,7 @@ const components: Components = {
 export async function generateMetadata({ params }: Props) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
-  return { title: `${post.title} · Archie McKenzie` };
+  return blogMetadata(post);
 }
 
 export default async function Article({ params }: Props) {

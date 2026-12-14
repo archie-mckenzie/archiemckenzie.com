@@ -1,4 +1,4 @@
-# A new etymology for the Houyhnhnms
+# A new etymology of the Houyhnhnms
 
 The Houyhnhnms are a race of intelligent horses appearing near the end of Jonathan Swift’s *Gulliver’s Travels* (1726).
 

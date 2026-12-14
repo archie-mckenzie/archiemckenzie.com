@@ -3,7 +3,9 @@ import BackArrow from '@/components/BackArrow';
 import PageControls from '@/components/PageControls';
 import { getPost, listPosts } from '@/posts';
 
-export const metadata = { title: 'Blog · Archie McKenzie' };
+import { blogMetadata } from '@/blogMetadata';
+
+export const metadata = blogMetadata();
 
 export default async function Blog() {
   const posts = await Promise.all((await listPosts()).map(post => getPost(post.slug)));

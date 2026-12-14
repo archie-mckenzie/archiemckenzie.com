@@ -22,7 +22,7 @@ Another clue is the origin of the name “Houyhnhnm”. It is onomatopoeic and s
 
 Pollin (1973) [suggests](https://doi.org/10.1179/nam.1973.21.4.274) that both “Yahoo” and “Houyhnhnm” are distortions of the word human. This would match man’s own foolish “self-conceit” that he is “the perfection of nature”.
 
-Houyhnhnm also resembles “Hohenheim”, the surname of the Renaissance alchemist Bombast von Hohenheim, also called [Paracelsus](https://wikipedia.org/wiki/Paracelsus). Swift uses Paracelsus — Hohenheim — in his earlier satirical works to represent philosophical arrogance.
+Houyhnhnm also resembles “Hohenheim”, the surname of the Renaissance alchemist Theophrastus Bombast von Hohenheim, also called [Paracelsus](https://wikipedia.org/wiki/Paracelsus). Swift uses Paracelsus — Hohenheim — in his earlier satirical works to represent philosophical arrogance.
 
 In *A Tale of a Tub* (1704), Paracelsus appears alongside the philosophers “Epicurus, Diogenes, Apollonius, Lucretius,” and “Des Cartes” as those who tolerate no dissent in their “empire of reason”. What is Houyhnhnmland if not one more empire of reason?
 

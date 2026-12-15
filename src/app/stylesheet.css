@@ -193,6 +193,14 @@ main li a:hover,
   white-space: normal;
 }
 
+.post-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
 .post-row, .post-meta {
   display: flex;
   flex-wrap: wrap;
@@ -217,6 +225,11 @@ main li a:hover,
 .post-row:hover strong { text-decoration: underline; }
 header > .subtle-link { display: inline-block; margin-bottom: 24px; }
 article { overflow-wrap: anywhere; }
+article blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1.25em;
+  border-inline-start: 3px solid var(--border);
+}
 article img { max-width: 100%; }
 article pre, article table { display: block; overflow-x: auto; }
 article pre { padding: 16px; background: var(--menu-hover); }

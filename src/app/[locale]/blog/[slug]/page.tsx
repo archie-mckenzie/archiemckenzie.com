@@ -32,6 +32,7 @@ export default async function Article({ params }: Props) {
     <header>
       <Link className="subtle-link" href="/blog">← Blog</Link>
       <h1 className="title">{post.title}</h1>
+      {post.subtitle && <p className="post-subtitle">{post.subtitle}</p>}
       <div className="post-meta">
         <time dateTime={post.date}>{post.published}</time>
       </div>

@@ -4,7 +4,7 @@ import type { getPost } from './posts';
 export function blogMetadata(post?: NonNullable<Awaited<ReturnType<typeof getPost>>>): Metadata {
   const title = `${post?.title ?? 'Blog'} · Archie McKenzie`;
   const description = post
-    ? post.body.trim().split(/\r?\n\s*\r?\n/)[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '')
+    ? post.subtitle || post.body.trim().split(/\r?\n\s*\r?\n/)[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '')
     : 'Essays by Archie McKenzie.';
   const site = 'https://www.archiemckenzie.com';
   const image = new URL('/api/blog-card', site);

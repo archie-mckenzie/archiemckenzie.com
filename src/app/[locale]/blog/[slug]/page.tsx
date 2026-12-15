@@ -4,10 +4,14 @@ import Markdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import BackArrow from '@/components/BackArrow';
 import PageControls from '@/components/PageControls';
-import { getPost } from '@/posts';
+import { getPost, listPosts } from '@/posts';
 import { blogMetadata } from '@/blogMetadata';
 
 type Props = PageProps<'/[locale]/blog/[slug]'>;
+
+export async function generateStaticParams() {
+  return (await listPosts()).map(({ slug }) => ({ slug }));
+}
 
 const components: Components = {
   a({ node, href, ...props }) {

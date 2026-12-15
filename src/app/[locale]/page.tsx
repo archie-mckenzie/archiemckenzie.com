@@ -7,7 +7,7 @@ import ThemeToggle from '../../components/ThemeToggle'
 
 import { Derive, T, Var, useLocale, useGT } from 'gt-next';
 import { useState } from 'react';
-import getSFEmoji from '@/js/sf';
+import { SFEmoji } from '@/components/SFEmoji';
 
 export default function ArchieMcKenzie() {
 
@@ -26,7 +26,7 @@ export default function ArchieMcKenzie() {
           <div style={{"marginBottom": "25px"}}>
             <ul>
               <li>Grew up in <Link href='https://en.wikipedia.org/wiki/Bath,_Somerset' target="_blank">Bath</Link>, England, as well as Kenya and New Zealand.</li>
-              <li>Lives in San Francisco, California. <Var><span suppressHydrationWarning>{getSFEmoji()}</span></Var></li>
+              <li>Lives in San Francisco, California. <Var><SFEmoji /></Var></li>
               <li>
                 Studied <span onClick={() => {setShowFullDegree(prev => !prev)}} className="link-like">Computer Science</span> at Princeton.
                 <Derive>

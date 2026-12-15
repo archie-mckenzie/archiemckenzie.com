@@ -7,9 +7,10 @@ export const config = {
     /*
       * Match all request paths except for the ones starting with:
       * - api (API routes)
+      * - icon (shared site icon)
       * - _next (internal files)
       * - static files
       */
-    "/((?!api|static|.*\\..*|_next).*)",
+    "/((?!api|static|icon$|.*\\..*|_next).*)",
   ],
 }

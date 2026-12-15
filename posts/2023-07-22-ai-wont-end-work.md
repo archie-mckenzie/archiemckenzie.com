@@ -2,13 +2,13 @@
 subtitle: The point of work is to solve problems, and we have no end of problems to solve
 ---
 
-# AI won't end work
+# AI won’t end work
 
 There’s a story about the economist Milton Friedman, on a visit to a gigantic new canal in Asia. He saw that workers were digging the canal with shovels rather than modern equipment, and asked why.
 
-“You don’t understand.”, his government guide told him. “This is a jobs program.”
+“You don’t understand,” his government guide told him. “This is a jobs program.”
 
-“Oh”, replied Friedman, “I thought you were trying to build a canal. If you’re seeking to create jobs, why didn’t you issue them spoons, rather than shovels?”
+“Oh,” replied Friedman, “I thought you were trying to build a canal. If you’re seeking to create jobs, why didn’t you issue them spoons, rather than shovels?”
 
 When people say that AI will end work, it’s almost always because they misunderstand the point of work, in the same way that the government building the canal did.
 
@@ -20,6 +20,6 @@ Are people no longer dying of malaria? Does everyone have access to clean water?
 
 No?
 
-Then there's still work to be done.
+Then there’s still work to be done.
 
 Otherwise — if AI has managed to solve all those problems — maybe the end of work is a price worth paying.

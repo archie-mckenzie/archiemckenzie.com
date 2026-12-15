@@ -24,8 +24,8 @@ Pollin (1973) [suggests](https://doi.org/10.1179/nam.1973.21.4.274) that both �
 
 Houyhnhnm also resembles “Hohenheim,” the surname of the Renaissance alchemist Theophrastus Bombast von Hohenheim, also called [Paracelsus](https://wikipedia.org/wiki/Paracelsus). Swift uses Paracelsus — Hohenheim — in his earlier satirical works to represent philosophical arrogance.
 
-In *A Tale of a Tub* (1704), Paracelsus appears alongside the philosophers “Epicurus, Diogenes, Apollonius, Lucretius,” and “Des Cartes” as those who tolerate no dissent in their “empire of reason.” What is Houyhnhnmland if not one more empire of reason?
+In *A Tale of a Tub* (1704), Hohenheim appears alongside the philosophers “Epicurus, Diogenes, Apollonius, Lucretius,” and “Des Cartes” as those who tolerate no dissent in their “empire of reason.” What is Houyhnhnmland if not one more empire of reason?
 
-That the Houyhnhnm language “approaches nearest to German,” Paracelsus’ native language, may be a coincidence. But Swift had previously played on the other part of Hohenheim’s name — Bombast — to mock his inflated rhetoric. “Man,” according to Bombast’s followers in *A Tale of a Tub*, “is in highest perfection of all created things,” just as the Houyhnhnms believe themselves to be “the perfection of nature.”
+That the Houyhnhnm language “approaches nearest to German,” Hohenheim’s native language, may be a coincidence. But Swift had previously played on another part of Hohenheim’s name — Bombast — to mock his inflated rhetoric. “Man,” according to Bombast’s followers in *A Tale of a Tub*, “is in highest perfection of all created things,” just as the Houyhnhnms believe themselves to be “the perfection of nature.”
 
 It’s plausible that Swift saw “Hohenheim” in the unpronounceable “Houyhnhnm.” If so, one of the final messages of *Gulliver’s Travels* is that a philosopher may be the worst type of king.

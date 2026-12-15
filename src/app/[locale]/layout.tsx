@@ -1,8 +1,7 @@
 import '../stylesheet.css'
 import type { Metadata } from 'next';
 import { ThemeProvider } from 'next-themes';
-import { SFEmojiProvider } from '@/components/SFEmoji';
-import getSFEmoji from '@/js/sf';
+import { SFEmojiScript } from '@/components/SFEmoji';
 import { getLocales, GTProvider } from 'gt-next';
 import { getLocale, getGT } from 'gt-next/server'
 
@@ -44,11 +43,10 @@ export default async function Layout({ children }: LayoutProps) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <body>
+        <SFEmojiScript />
         <ThemeProvider attribute="class" defaultTheme="system">
           <GTProvider>
-            <SFEmojiProvider initialEmoji={getSFEmoji()}>
-              {children}
-            </SFEmojiProvider>
+            {children}
           </GTProvider>
         </ThemeProvider>
       </body>

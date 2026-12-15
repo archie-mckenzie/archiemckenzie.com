@@ -63,6 +63,16 @@ a {
   min-height: 100vh;
 }
 
+.sf-day,
+.sf-night {
+  display: none;
+}
+
+[data-sf="🌁"] .sf-day,
+[data-sf="🌉"] .sf-night {
+  display: inline;
+}
+
 header,
 main {
   width: 100%;

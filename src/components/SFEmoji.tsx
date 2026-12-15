@@ -1,26 +1,35 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { useLayoutEffect } from 'react';
 import getSFEmoji from '@/js/sf';
 
-const SFEmojiContext = createContext('');
+function applySFEmoji(emoji: string) {
+  document.documentElement.dataset.sf = emoji;
 
-export function SFEmoji() {
-  return <span>{useContext(SFEmojiContext)}</span>;
+  const icon = document.querySelector<HTMLLinkElement>('link#sf') ?? document.createElement('link');
+  icon.id = 'sf';
+  icon.rel = 'icon';
+  icon.type = 'image/svg+xml';
+  icon.sizes = 'any';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${emoji}</text></svg>`;
+  icon.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  document.head.append(icon);
 }
 
-export function SFEmojiProvider({ initialEmoji, children }: { initialEmoji: string; children: React.ReactNode }) {
-  const [emoji, setEmoji] = useState(initialEmoji);
-
-  // A prerendered page may have been built at a different time of day.
-  useEffect(() => {
-    setEmoji(getSFEmoji());
+export function SFEmojiScript() {
+  // Switching locales can remount <html> without executing inline scripts again.
+  useLayoutEffect(() => {
+    if (!document.documentElement.dataset.sf) applySFEmoji(getSFEmoji());
   }, []);
 
-  return (
-    <SFEmojiContext value={emoji}>
-      <link rel="icon" id="sf" href={`data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${emoji}</text></svg>`} />
-      {children}
-    </SFEmojiContext>
-  );
+  // Run while parsing the HTML, before the browser can paint the page content.
+  const script = `(${applySFEmoji.toString()})((${getSFEmoji.toString()})());`;
+  return <script dangerouslySetInnerHTML={{ __html: script }} />;
+}
+
+export function SFEmoji() {
+  return <>
+    <span className="sf-day">🌁</span>
+    <span className="sf-night">🌉</span>
+  </>;
 }
